@@ -14,7 +14,8 @@ import os
 import re
 import shutil
 import sys
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
@@ -101,8 +102,24 @@ def gabarit(nom):
     return _GABARITS[fichier]
 
 
+# Textes datés (07/12/2026, nouveaux tarifs) : « <!--a-partir-du AAAA-MM-JJ-->nouveau<!--sinon-->ancien<!--fin--> »
+# affiche le nouveau texte à partir de cette date (heure de Paris), l'ancien avant. Le site est reconstruit chaque
+# nuit (.github/workflows/deploy.yml, schedule) : il bascule seul. SITE_DATE=AAAA-MM-JJ pour voir un autre jour.
+_DATE_BLOC = re.compile(r"<!--a-partir-du (\d{4}-\d{2}-\d{2})-->(.*?)<!--sinon-->(.*?)<!--fin-->", re.S)
+
+
+def jour_du_site():
+    v = os.environ.get("SITE_DATE")
+    return date.fromisoformat(v) if v else datetime.now(ZoneInfo("Europe/Paris")).date()
+
+
+def selon_la_date(texte, jour=None):
+    jour = jour or jour_du_site()
+    return _DATE_BLOC.sub(lambda m: m.group(2) if jour >= date.fromisoformat(m.group(1)) else m.group(3), texte)
+
+
 def build_page(path, layout=None):
-    raw = open(path, encoding="utf-8").read()
+    raw = selon_la_date(open(path, encoding="utf-8").read())
     meta, body = parse_front_matter(raw)
     layout = gabarit(meta.get("layout"))
 
