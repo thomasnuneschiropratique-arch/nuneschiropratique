@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '7 23 * * *'  # chaque nuit (00:07 à Paris l'hiver) : les textes datés de build.py basculent seuls
 
 permissions:
   contents: read
