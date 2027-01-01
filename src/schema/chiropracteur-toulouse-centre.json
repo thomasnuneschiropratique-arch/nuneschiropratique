@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Un chiropracteur au centre de Toulouse",
+  "description": "Cabinet de chiropratique au 56 boulevard de Strasbourg, métro Jeanne d’Arc, à une station de Jean-Jaurès et de Compans-Caffarelli. Horaires, accès, stationnement.",
+  "inLanguage": "fr-FR",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "mainEntityOfPage": "https://nuneschiropratique.fr/chiropracteur-toulouse-centre/",
+  "image": "https://nuneschiropratique.fr/img/og-cabinet.jpg",
+  "author": {
+    "@id": "https://nuneschiropratique.fr/#thomas-nunes"
+  },
+  "publisher": {
+    "@id": "https://nuneschiropratique.fr/#cabinet"
+  },
+  "isPartOf": {
+    "@id": "https://nuneschiropratique.fr/#site"
+  }
+}

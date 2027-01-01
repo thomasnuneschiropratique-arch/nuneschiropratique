@@ -188,7 +188,9 @@ def build_page(path, layout=None):
         crumb = (
             '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
             '{"@type":"ListItem","position":1,"name":"Accueil","item":"' + SITE + '/"},'
-            '{"@type":"ListItem","position":2,"name":' + _json_str(label) + ',"item":"' + url + '"}]}'
+            + parent_crumb(meta) +
+            '{"@type":"ListItem","position":' + ("3" if meta.get("parent") else "2")
+            + ',"name":' + _json_str(label) + ',"item":"' + url + '"}]}'
         )
         out = out.replace(
             "<!--BREADCRUMB-->",
@@ -271,6 +273,16 @@ def politique_securite(page_html):
     assert '"' not in contenu, "guillemet double dans la politique"
     return ('<meta http-equiv="Content-Security-Policy" content="'
             + html.escape(contenu, quote=False) + '">')
+
+
+def parent_crumb(meta):
+    """Niveau intermédiaire du fil d'Ariane structuré : « parent: /conseils/|Conseils »
+    dans l'en-tête d'une page (les articles des Conseils), sinon rien."""
+    if not meta.get("parent"):
+        return ""
+    chemin, nom = meta["parent"].split("|", 1)
+    return ('{"@type":"ListItem","position":2,"name":' + _json_str(nom.strip())
+            + ',"item":"' + SITE + chemin.strip() + '"},')
 
 
 def schema_faq(contenu):

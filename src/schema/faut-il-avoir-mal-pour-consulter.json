@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Faut-il avoir mal pour consulter ?",
+  "description": "Non : le symptôme est souvent la dernière goutte, rarement la cause. Pourquoi consulter un chiropracteur à Toulouse avant d’avoir mal.",
+  "inLanguage": "fr-FR",
+  "datePublished": "2027-01-02",
+  "dateModified": "2027-01-02",
+  "mainEntityOfPage": "https://nuneschiropratique.fr/faut-il-avoir-mal-pour-consulter/",
+  "image": "https://nuneschiropratique.fr/img/og-cabinet.jpg",
+  "author": {
+    "@id": "https://nuneschiropratique.fr/#thomas-nunes"
+  },
+  "publisher": {
+    "@id": "https://nuneschiropratique.fr/#cabinet"
+  },
+  "isPartOf": {
+    "@id": "https://nuneschiropratique.fr/#site"
+  }
+}
